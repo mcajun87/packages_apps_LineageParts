@@ -67,9 +67,14 @@ public class DisplayRotation extends SettingsPreferenceFragment {
         mRotation270Pref = prefSet.findPreference(ROTATION_270_PREF);
         mLockscreenRotationPref = prefSet.findPreference(LOCKSCREEN_ROTATION_PREF);
 
+        boolean allowAllRotations = getResources().getBoolean(
+                com.android.internal.R.bool.config_allowAllRotations);
+        int defaultMode = allowAllRotations
+                ? ROTATION_0_MODE | ROTATION_90_MODE | ROTATION_270_MODE
+                : ROTATION_0_MODE | ROTATION_90_MODE | ROTATION_180_MODE | ROTATION_270_MODE;
         int mode = Settings.System.getIntForUser(getContentResolver(),
                 Settings.System.ACCELEROMETER_ROTATION_ANGLES,
-                ROTATION_0_MODE | ROTATION_90_MODE | ROTATION_270_MODE, UserHandle.USER_CURRENT);
+                defaultMode, UserHandle.USER_CURRENT);
 
         mRotation0Pref.setChecked((mode & ROTATION_0_MODE) != 0);
         mRotation90Pref.setChecked((mode & ROTATION_90_MODE) != 0);
